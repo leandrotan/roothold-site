@@ -22,7 +22,7 @@ The repository is already connected to the Worker `roothold-site` (Workers & Pag
 
 Variables for the forms (Workers & Pages → roothold-site → Settings → Variables and Secrets):
 - `RESEND_API_KEY` (secret)
-- `FORM_TO_EMAIL`: where submissions arrive, e.g. `hello@roothold.ai` (comma-separated for several)
+- Form inboxes (defaults in `worker/submit.ts`): contact → `sales@roothold.ai`, partner forms → `partners@roothold.ai` (alias of sales@), careers → `careers@roothold.ai`. Override with `SALES_EMAIL`, `PARTNERS_EMAIL`, `CAREERS_EMAIL` (comma-separated for several).
 - `FORM_FROM_EMAIL`: e.g. `Roothold Website <forms@roothold.ai>` (must be on a domain verified in Resend)
 - `TURNSTILE_SECRET_KEY` (secret), optional
 - `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, optional: add it as a **build** variable (Settings → Build), because it is baked into the page at build time.

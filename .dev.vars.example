@@ -1,5 +1,8 @@
 # Copy to .dev.vars for `npm run preview` (local test of the form endpoint).
 RESEND_API_KEY=
-FORM_TO_EMAIL=hello@roothold.ai
+# Optional: each form has a default inbox (contact → sales@, partners → partners@, careers → careers@)
+# SALES_EMAIL=sales@roothold.ai
+# PARTNERS_EMAIL=partners@roothold.ai
+# CAREERS_EMAIL=careers@roothold.ai
 FORM_FROM_EMAIL=Roothold Website <forms@roothold.ai>
 TURNSTILE_SECRET_KEY=

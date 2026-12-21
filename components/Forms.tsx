@@ -61,9 +61,9 @@ export function FormBody({ form, lang, extra, submitLabel, onDone }: { form: For
       if (r.ok && data.ok) { onDone(); return; }
       if (data.errors) { setErrs(data.errors); setFormErr(P(lang, 'Please check the highlighted fields.', 'Revisá los campos marcados.')); }
       else if (r.status === 429) setFormErr(P(lang, 'Too many requests. Please try again later.', 'Demasiados envíos. Probá más tarde.'));
-      else setFormErr(P(lang, 'We could not send it. Please try again or write to hello@roothold.ai.', 'No pudimos enviarlo. Probá de nuevo o escribí a hello@roothold.ai.'));
+      else setFormErr(P(lang, 'We could not send it. Please try again or write to sales@roothold.ai.', 'No pudimos enviarlo. Probá de nuevo o escribí a sales@roothold.ai.'));
     } catch {
-      setFormErr(P(lang, 'We could not send it. Please try again or write to hello@roothold.ai.', 'No pudimos enviarlo. Probá de nuevo o escribí a hello@roothold.ai.'));
+      setFormErr(P(lang, 'We could not send it. Please try again or write to sales@roothold.ai.', 'No pudimos enviarlo. Probá de nuevo o escribí a sales@roothold.ai.'));
     } finally { setBusy(false); }
   }
 

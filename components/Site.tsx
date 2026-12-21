@@ -272,7 +272,7 @@ export default function Site() {
               <p className="eyebrow rv">{t.cEyebrow}</p>
               <h2 className="h2 rv">{t.ctaH}</h2>
               <p className="lede rv" style={{ marginBottom: 28 }}>{t.ctaP}</p>
-              <a className="mono" href="mailto:hello@roothold.ai" style={{ fontSize: 14, color: 'var(--ink-3)' }}>hello@roothold.ai</a>
+              <a className="mono" href="mailto:sales@roothold.ai" style={{ fontSize: 14, color: 'var(--ink-3)' }}>sales@roothold.ai</a>
             </div>
             <div>
               {contactSent ? <Received lang={lang} text={t.okContact} />

@@ -2,7 +2,18 @@
 // Validates the form on the server, checks the bot defences, and emails the submission through Resend.
 import { fieldsFor, validate, FORM_TITLES, type FormKind } from '../lib/forms';
 
-type Env = { RESEND_API_KEY?: string; FORM_TO_EMAIL?: string; FORM_FROM_EMAIL?: string; TURNSTILE_SECRET_KEY?: string };
+type Env = {
+  RESEND_API_KEY?: string; FORM_FROM_EMAIL?: string; TURNSTILE_SECRET_KEY?: string;
+  SALES_EMAIL?: string; PARTNERS_EMAIL?: string; CAREERS_EMAIL?: string; FORM_TO_EMAIL?: string; // optional overrides
+};
+
+// Each form goes to its own inbox. Defaults below; set the env variables to change them without a code change.
+function recipients(form: FormKind, env: Env): string[] {
+  const to = form === 'career' ? (env.CAREERS_EMAIL || 'careers@roothold.ai')
+    : form.startsWith('partner') ? (env.PARTNERS_EMAIL || 'partners@roothold.ai')
+    : (env.SALES_EMAIL || env.FORM_TO_EMAIL || 'sales@roothold.ai');
+  return to.split(',').map(s => s.trim()).filter(Boolean);
+}
 
 const KINDS: FormKind[] = ['partner-company', 'partner-person', 'career', 'contact'];
 const MIN_FILL_MS = 2500;
@@ -47,7 +58,7 @@ export async function handleSubmit(request: Request, env: Env): Promise<Response
     if (Number(answer) !== Number(a) + Number(b)) return json({ ok: false, error: 'human' }, 422);
   }
 
-  if (!env.RESEND_API_KEY || !env.FORM_TO_EMAIL || !env.FORM_FROM_EMAIL) return json({ ok: false, error: 'config' }, 500);
+  if (!env.RESEND_API_KEY || !env.FORM_FROM_EMAIL) return json({ ok: false, error: 'config' }, 500);
 
   const labels = Object.fromEntries(fieldsFor(form, 'en').map(f => [f.name, f.label.replace(' *', '')]));
   const rows = Object.entries(values).filter(([, v]) => v).map(([k, v]) =>
@@ -58,7 +69,7 @@ export async function handleSubmit(request: Request, env: Env): Promise<Response
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: env.FORM_FROM_EMAIL, to: env.FORM_TO_EMAIL.split(',').map(s => s.trim()), reply_to: values.email || undefined, subject, html }),
+    body: JSON.stringify({ from: env.FORM_FROM_EMAIL, to: recipients(form, env), reply_to: values.email || undefined, subject, html }),
   });
   if (!r.ok) return json({ ok: false, error: 'send' }, 502);
   return json({ ok: true });
