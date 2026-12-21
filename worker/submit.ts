@@ -1,9 +1,8 @@
-// Cloudflare Pages Function: POST /api/submit
+// POST /api/submit, called from the Worker entry (worker/index.ts)
 // Validates the form on the server, checks the bot defences, and emails the submission through Resend.
-import { fieldsFor, validate, FORM_TITLES, type FormKind } from '../../lib/forms';
+import { fieldsFor, validate, FORM_TITLES, type FormKind } from '../lib/forms';
 
 type Env = { RESEND_API_KEY?: string; FORM_TO_EMAIL?: string; FORM_FROM_EMAIL?: string; TURNSTILE_SECRET_KEY?: string };
-type Ctx = { request: Request; env: Env };
 
 const KINDS: FormKind[] = ['partner-company', 'partner-person', 'career', 'contact'];
 const MIN_FILL_MS = 2500;
@@ -19,7 +18,8 @@ function limited(ip: string) {
   return recent.length > 5;
 }
 
-export const onRequestPost = async ({ request, env }: Ctx) => {
+export type { Env };
+export async function handleSubmit(request: Request, env: Env): Promise<Response> {
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   let payload: any;
   try { payload = await request.json(); } catch { return json({ ok: false }, 400); }
@@ -62,4 +62,4 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
   });
   if (!r.ok) return json({ ok: false, error: 'send' }, 502);
   return json({ ok: true });
-};
+}

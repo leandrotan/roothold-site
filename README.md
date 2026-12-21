@@ -1,7 +1,7 @@
 # Roothold website
 
-Next.js 15 (App Router, TypeScript), exported as a static site and hosted on **Cloudflare Pages**.
-The forms are handled by one Pages Function (`functions/api/submit.ts`) that emails each submission through Resend.
+Next.js 15 (App Router, TypeScript), exported as a static site and hosted on **Cloudflare Workers** (static assets).
+The Worker (`worker/index.ts`) serves the site and handles `/api/submit`, which emails each submission through Resend.
 
 ## Run it locally
 
@@ -9,27 +9,25 @@ The forms are handled by one Pages Function (`functions/api/submit.ts`) that ema
 npm install
 npm run dev            # http://localhost:3000 (page only)
 cp .dev.vars.example .dev.vars
-npm run preview        # page + form endpoint, as on Cloudflare: http://localhost:8788
+npm run preview        # page + form endpoint, as on Cloudflare: http://localhost:8787
 ```
 
-## Publish on Cloudflare Pages (free)
+## Publish on Cloudflare (Worker with static assets, free)
 
-1. Push this folder to a new GitHub repository.
-2. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**, choose the repository.
-3. Build settings:
-   - Framework preset: **None** (or Next.js (Static HTML Export))
-   - Build command: `npm run build`
-   - Build output directory: `out`
-   - Environment variable for the build: `NODE_VERSION` = `20`
-4. **Settings → Variables and Secrets**, add (Production):
-   - `RESEND_API_KEY` (secret)
-   - `FORM_TO_EMAIL`: where submissions arrive, e.g. `hello@roothold.ai` (comma-separated for several)
-   - `FORM_FROM_EMAIL`: e.g. `Roothold Website <forms@roothold.ai>` (must be on a domain verified in Resend)
-   - `TURNSTILE_SECRET_KEY` (secret) and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (optional; without them the forms use a simple math check)
-   After adding `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, redeploy: it is baked in at build time.
-5. **Custom domains → Set up a custom domain** → `roothold.ai`, then again for `www.roothold.ai`. Because the domain is already on Cloudflare, the DNS records are created for you. Email Routing (hello@) is not affected.
+The repository is already connected to the Worker `roothold-site` (Workers & Pages → roothold-site). Every push to `main` builds and deploys it.
 
-Every push to the main branch publishes a new version automatically.
+- Build command: `npm run build` (writes the static site to `out/`)
+- Deploy command: `npx wrangler deploy` (reads `wrangler.jsonc`)
+- Build variable: `NODE_VERSION` = `20`
+
+Variables for the forms (Workers & Pages → roothold-site → Settings → Variables and Secrets):
+- `RESEND_API_KEY` (secret)
+- `FORM_TO_EMAIL`: where submissions arrive, e.g. `hello@roothold.ai` (comma-separated for several)
+- `FORM_FROM_EMAIL`: e.g. `Roothold Website <forms@roothold.ai>` (must be on a domain verified in Resend)
+- `TURNSTILE_SECRET_KEY` (secret), optional
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, optional: add it as a **build** variable (Settings → Build), because it is baked into the page at build time.
+
+Domain: roothold-site → Settings → Domains & Routes → Add → Custom domain → `roothold.ai`, then `www.roothold.ai`. Email Routing (hello@) is not affected.
 
 ## Email (Resend)
 
@@ -46,7 +44,8 @@ Hidden honeypot field, minimum fill time, per-IP rate limit, plus either Cloudfl
 |---|---|
 | `lib/content.ts` | All texts (EN/ES) and the product carousel data. Edit copy here. |
 | `lib/forms.ts` | Form fields and validation, shared by the browser and the server. |
-| `functions/api/submit.ts` | The form endpoint (Cloudflare Pages Function). |
+| `worker/index.ts`, `worker/submit.ts` | The Worker: serves the site and the form endpoint. |
+| `wrangler.jsonc` | Worker configuration (name, assets folder). |
 | `components/Site.tsx` | The page and its sections. |
 | `components/Forms.tsx` | Form fields, partner/career dialog, contact form. |
 | `lib/globe.js`, `lib/flow.js`, `lib/net.js`, `lib/roots.js` | The animations: hero globe, About, Learn, Partners. |

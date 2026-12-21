@@ -1,0 +1,13 @@
+{
+  // Cloudflare Worker that serves the static Next.js export in ./out and the /api/submit endpoint.
+  "name": "roothold-site",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}

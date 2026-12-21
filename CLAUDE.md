@@ -1,6 +1,6 @@
 # Roothold website: notes for Claude Code
 
-Next.js 15 App Router + TypeScript, static export (`output: 'export'`) hosted on Cloudflare Pages; the only server code is the Pages Function `functions/api/submit.ts`. No CSS framework (plain CSS in `app/globals.css`). Read `README.md` first.
+Next.js 15 App Router + TypeScript, static export (`output: 'export'`) served by a Cloudflare Worker with static assets (`wrangler.jsonc`); the only server code is `worker/` (the `/api/submit` form endpoint). No CSS framework (plain CSS in `app/globals.css`). Read `README.md` first.
 
 ## Rules for this project
 - Apply the owner's requested design changes literally. Ask before making design decisions of your own (colours, layout, logo, copy direction).
@@ -13,6 +13,6 @@ Next.js 15 App Router + TypeScript, static export (`output: 'export'`) hosted on
 - Respect `prefers-reduced-motion` for every new animation.
 
 ## Commands
-- `npm run dev` (page), `npm run preview` (page + form endpoint on the Cloudflare runtime), `npm run build`.
-- Deploy: push to GitHub, Cloudflare Pages builds automatically (build `npm run build`, output `out`). Variables are listed in `README.md` and `.dev.vars.example`.
-- Keep the site static: no Next.js API routes, server actions or `next/image` optimisation; server logic goes in `functions/`.
+- `npm run dev` (page), `npm run preview` (page + form endpoint on the Cloudflare runtime, port 8787), `npm run build`.
+- Deploy: push to `main`; Cloudflare builds (`npm run build`) and deploys (`npx wrangler deploy`). Variables are listed in `README.md` and `.dev.vars.example`.
+- Keep the site static: no Next.js API routes, server actions or `next/image` optimisation; server logic goes in `worker/`.
