@@ -231,8 +231,7 @@ export default function Site() {
             <div className="partner-row">
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 20 }}>
                 <span className="eyebrow" style={{ margin: 0 }}>{t.pOur}</span>
-                <span className="be">Be-Ex</span>
-                <span className="note">{t.pConfirm}</span>
+                <span className="be"><span className="hpulse" />{t.pSoon}</span>
               </div>
               <button type="button" className="btn-solid btn-glow" onClick={() => setModal({ kind: 'partner' })}>{t.pCta}</button>
             </div>
