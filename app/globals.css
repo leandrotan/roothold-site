@@ -139,7 +139,7 @@ img { max-width: 100%; }
 .cards .tag { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; letter-spacing: .06em; }
 .steps { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; border-top: 1px solid var(--line); padding-top: 28px; font-family: var(--mono); font-size: 14px; letter-spacing: .12em; }
 .partner-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-.be { border: 1px dashed var(--line-3); padding: 12px 22px; font-weight: 500; font-size: 20px; }
+.be { border: 1px dashed var(--line-2); padding: 12px 22px; font-weight: 500; font-size: 20px; color: var(--muted); }
 
 /* careers */
 .role { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 24px 20px; border-bottom-color: var(--line) !important; }
