@@ -1,0 +1,5 @@
+# Copy to .dev.vars for `npm run preview` (local test of the form endpoint).
+RESEND_API_KEY=
+FORM_TO_EMAIL=hello@roothold.ai
+FORM_FROM_EMAIL=Roothold Website <forms@roothold.ai>
+TURNSTILE_SECRET_KEY=
